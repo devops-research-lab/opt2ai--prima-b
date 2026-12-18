@@ -85,7 +85,7 @@ jobs:
       shell: bash
       run: "# 20221212: We skip the linting and extensive test on Windows due to the following\n# reasons. The example will still be tested on Windows.\n# 1. Windows does not support the symlink of linux, and hence mlint and flint do not work.\n# 2. Makefile.common does not work on Windows for the moment due to quotation marks.\nif [[ \"$RUNNER_OS\" != \"Windows\" ]] ; then\n    # Use $(( )) rather than $(expr ). See https://unix.stackexchange.com/questions/63166/bash-e-exits-when-let-or-expr-evaluates-to-0\n    if [[ $(($(date +%-d) % 2)) == 0 ]] ; then\n        cd \"$ROOT_DIR\"/fortran/${{ matrix.solver }} && bash ./flint --all && bash ./mlint --all  # Conduct linting only if the test is small.\n        export TESTDIM=small\n    else\n        export TESTDIM=big\n    fi\n    echo $TESTDIM\n    echo \"TESTDIM=$TESTDIM\" >> \"$GITHUB_ENV\"\n\n    FFLAGS=-O$(($(date +%-d) % 5))\n    FFLAGS=${FFLAGS/O0/g}\n    FFLAGS=${FFLAGS/O4/fast}\n    export FFLAGS\n    echo $FFLAGS\n    echo \"FFLAGS=$FFLAGS\" >> \"$GITHUB_ENV\"\n\n    cd \"$ROOT_DIR\"/fortran/tests && make gtest_${{ matrix.ikind }}_c.${{ matrix.solver }} && make gtest_${{ matrix.ikind }}.${{ matrix.solver }}\nfi\n\ncd \"$ROOT_DIR\"/fortran/examples/${{ matrix.solver }}\nexport EXAMPLE_NUM=1 && make clean && make gtest\nexport EXAMPLE_NUM=2 && make clean && make gtest\n"
     - name: Store artifacts
-      uses: actions/upload-artifact@v4.3.1
+      uses: actions/upload-artifact@v7
       if: always()
       with:
         name: ${{ matrix.os }}-${{ matrix.solver }}-${{ matrix.ikind }}-${{ matrix.version }}-${{ env.TESTDIM }}-${{ env.FFLAGS }}

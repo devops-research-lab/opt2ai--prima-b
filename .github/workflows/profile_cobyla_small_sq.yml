@@ -115,7 +115,7 @@ jobs:
 
         '
     - name: Store artifacts
-      uses: actions/upload-artifact@v4.3.1
+      uses: actions/upload-artifact@v7
       if: always()
       with:
         name: artifact-${{ matrix.solver }}-${{ matrix.dim }}-${{ matrix.competitor }}-${{ matrix.precision }}-${{ matrix.ctol_indicator }}
@@ -155,7 +155,7 @@ jobs:
     needs: test
     steps:
     - name: Merge Artifacts
-      uses: actions/upload-artifact/merge@v4
+      uses: actions/upload-artifact/merge@v7
       with:
         name: 00-merged-artifacts
         pattern: artifact-*
