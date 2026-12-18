@@ -96,7 +96,7 @@ jobs:
     - name: Conduct the test
       run: "cd \"$ROOT_DIR\"/fortran/tests\nexport TESTDIM=${{ matrix.testdim }}\nRK=$((2**($(date +%-d) % 3 + 2)))\nif [[ $RK==16 && dfrv == *${{ matrix.compiler }}* ]] ; then\n    echo \"r16 test is skipped for compiler \" ${{ matrix.compiler }}\n    echo \"Test r8 instead\"\n    RK=8\nfi\necho \"RK = \" $RK\nmake ${{ matrix.compiler }}test_i2_r${RK}_d1_tst.${{ matrix.solver }}\n"
     - name: Store artifacts
-      uses: actions/upload-artifact@v4.3.1
+      uses: actions/upload-artifact@v7
       if: always()
       with:
         name: ${{ matrix.os }}-${{ matrix.solver }}-${{ matrix.compiler }}-${{ matrix.testdim }}
